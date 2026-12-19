@@ -11,10 +11,10 @@
     :root {
       --bg: #FAF8F5;
       --surface: #FFFFFF;
-      --text: #2D3134;
-      --muted: #636B70;
-      --accent: #4A7C59;
-      --accent-soft: #EBF2ED;
+      --text: #1A2B4C;
+      --muted: #5A6577;
+      --accent: #D92B3A;
+      --accent-soft: #FDECEE;
       --border: #E6E2DC;
     }
 
@@ -31,7 +31,7 @@
     .container { max-width: 760px; margin: 0 auto; padding: 0 24px; }
 
     header {
-      padding: 24px 0;
+      padding: 20px 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -40,9 +40,11 @@
     .logo {
       font-weight: 700;
       font-size: 1.25rem;
-      color: var(--accent);
+      color: var(--text);
       letter-spacing: -0.02em;
     }
+
+    .logo span { color: var(--accent); }
 
     .lang-toggle {
       background: var(--surface);
@@ -55,7 +57,15 @@
       cursor: pointer;
     }
 
-    .hero { padding: 48px 0 40px; text-align: center; }
+    .hero { padding: 24px 0 40px; text-align: center; }
+
+    .hero-logo {
+      width: 160px;
+      height: auto;
+      margin: 0 auto 16px;
+      display: block;
+      border-radius: 16px;
+    }
 
     .badge {
       display: inline-block;
@@ -112,7 +122,7 @@
 
     .event-box {
       background: var(--accent-soft);
-      border: 1px solid rgba(74, 124, 89, 0.2);
+      border: 1px solid rgba(217, 43, 58, 0.2);
       border-radius: 20px;
       padding: 28px;
     }
@@ -167,11 +177,12 @@
 <body>
   <div class="container">
     <header>
-      <div class="logo">🌿 Sabai Dance</div>
-      <button class="lang-toggle" onclick="toggleLang()">ไทย / EN</button>
+      <div class="logo">Sabai <span>Dance</span></div>
+      <button class="lang-toggle" onclick="document.body.classList.toggle('th')">ไทย / EN</button>
     </header>
 
     <div class="hero">
+      <img src="logo.png" alt="Sabai Dance Logo" class="hero-logo" />
       <div class="badge">
         <span data-lang="en">100% Free • Alcohol-Free • Neurodivergent & Shy Friendly</span>
         <span data-lang="th">ฟรี 100% • ปลอดแอลกอฮอล์ • เป็นมิตรกับคนขี้อายและชาวออทิสติก</span>
@@ -251,39 +262,3 @@
           <h3 data-lang="en">5. 100% Sober & Respectful</h3>
           <h3 data-lang="th">5. ปลอดแอลกอฮอล์ 100% และให้เกียรติกัน</h3>
           <p data-lang="en">Zero alcohol or substances. We respect personal space and never take close-up photos or videos of participants without clear consent.</p>
-          <p data-lang="th">งดเครื่องดื่มแอลกอฮอล์ทุกชนิด และเคารพพื้นที่ส่วนตัวของกันและกัน (งดถ่ายภาพหรือวิดีโอเจาะจงใบหน้าผู้อื่นโดยไม่ได้รับอนุญาต)</p>
-        </div>
-      </div>
-    </section>
-
-        <section>
-      <h2 data-lang="en">🎵 Sample Vibe & Playlist Preview</h2>
-      <h2 data-lang="th">🎵 ตัวอย่างแนวเพลงที่จะเปิดในรอบนี้</h2>
-      <p data-lang="en" style="color: var(--muted); font-size: 0.95rem;">Upbeat theatrical pop, 90s/2000s eurodance, and joyful classics:</p>
-      <p data-lang="th" style="color: var(--muted); font-size: 0.95rem;">เพลงป๊อปสนุกๆ ยุค 90s/2000s ยูโรแดนซ์ และเพลงคลาสสิก:</p>
-      <ul class="playlist-list">
-        <li><span>Don't Stop Me Now</span> <span class="artist">Queen</span></li>
-        <li><span>Boom, Boom, Boom, Boom!!</span> <span class="artist">Vengaboys</span></li>
-        <li><span>Rasputin</span> <span class="artist">Boney M.</span></li>
-        <li><span>Work Bitch</span> <span class="artist">Britney Spears</span></li>
-        <li><span>Gimme! Gimme! Gimme!</span> <span class="artist">ABBA</span></li>
-      </ul>
-    </section>
-
-    <footer>
-      <div class="social-links">
-        <a href="https://instagram.com" target="_blank">Instagram (@sabaidance)</a>
-        <a href="mailto:hello@sabaidance.com">Contact</a>
-      </div>
-      <p data-lang="en">Sabai Dance Movement • Born in Bangkok, made for everyone.</p>
-      <p data-lang="th">Sabai Dance Movement • เริ่มต้นที่กรุงเทพฯ เพื่อความสบายใจของทุกคน</p>
-    </footer>
-  </div>
-
-  <script>
-    function toggleLang() {
-      document.body.classList.toggle('th');
-    }
-  </script>
-</body>
-</html>
