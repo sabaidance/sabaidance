@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sabai Dance | Safe & Sober Sunset Dance Movement</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --text: #2D3134;
+      --muted: #636B70;
+      --accent: #4A7C59;
+      --accent-soft: #EBF2ED;
+      --warm: #E89F65;
+      --border: #E6E2DC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-toggle {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 48px 0 40px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.825rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 2.85rem);
+      line-height: 1.2;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 28px;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    section {
+      padding: 36px 0;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .card-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: var(--accent);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .event-box {
+      background: var(--accent-soft);
+      border: 1px solid rgba(74, 124, 89, 0.2);
+      border-radius: 20px;
+      padding: 28px;
+    }
+
+    .event-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .meta-item strong {
+      font-size: 1rem;
+    }
+
+    .playlist-list {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    .playlist-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+    }
+
+    .playlist-list li:last-child {
+      border-bottom: none;
+    }
+
+    .artist {
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 48px 0 36px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.875rem;
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 16px;
+    }
+
+    .social-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    [data-lang="th"] {
+      display: none;
+    }
+
+    body.th [data-lang="en"] {
+      display: none;
+    }
+
+    body.th [data-lang="th"] {
+      display: block;
+    }
+
+    body.th span[data-lang="th"],
+    body.th a[data-lang="th"] {
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="logo">🌿 Sabai Dance</div>
+      <button class="lang-toggle" onclick="toggleLang()" id="langBtn">ไทย / EN</button>
+    </header>
+
+    <div class="hero">
+      <div class="badge">
+        <span data-lang="en">100% Free • Alcohol-Free • Neurodivergent & Shy Friendly</span>
+        <span data-lang="th">ฟรี 100% • ปลอดแอลกอฮอล์ • เป็นมิตรกับคนขี้อายและชาวออทิสติก</span>
+      </div>
+
+      <h1 data-lang="en">Move freely at sunset.<br>Zero pressure. Zero judgment.</h1>
+      <h1 data-lang="th">เต้นอิสระยามเย็น<br>แสนสบายใจ ไร้การตัดสิน</h1>
+
+      <p data-lang="en">
+        A safe, sober outdoor dance community designed for shy minds, autistic & neurodivergent souls, and anyone who just wants to let go and dance without choreography.
+      </p>
+      <p data-lang="th">
+        พื้นที่เต้นอิสระกลางแจ้งที่ปลอดภัยและปลอดแอลกอฮอล์ ออกแบบมาเพื่อคนขี้อาย ชาวออทิสติก (Neurodivergent) และทุกคนที่อยากปลดปล่อยร่างกายโดยไม่มีท่าเต้นบังคับ
+      </p>
+
+      <div class="cta-group">
+        <a href="#next-session" class="btn btn-primary">
+          <span data-lang="en">Next Session Details</span>
+          <span data-lang="th">ดูรายละเอียดรอบถัดไป</span>
+        </a>
+        <a href="#comfort-rules" class="btn btn-secondary">
+          <span data-lang="en">Our Sensory Rules</span>
+          <span data-lang="th">กติกาความสบายใจของเรา</span>
+        </a>
+      </div>
+    </div>
+
+    <section id="next-session">
+      <div class="event-box">
+        <h2 data-lang="en">🌅 Bangkok Pilot Session</h2>
+        <h2 data-lang="th">🌅 รอบทดลองแรกในกรุงเทพฯ (Bangkok Pilot)</h2>
+
+        <div class="event-meta">
+          <div class="meta-item">
+            <span data-lang="en">Location</span>
+            <span data-lang="th">สถานที่</span>
+            <strong>Mega Park (Mega Bangna)</strong>
+          </div>
+          <div class="meta-item">
+            <span data-lang="en">Time</span>
+            <span data-lang="th">เวลา</span>
+            <strong>17:30 – 19:00 (Sunset)</strong>
+          </div>
+          <div class="meta-item">
+            <span data-lang="en">Entry</span>
+            <span data-lang="th">ค่าเข้าร่วม</span>
+            <strong data-lang="en">Free (Just show up)</strong>
+            <strong data-lang="th">ฟรี (เดินเข้าร่วมได้เลย)</strong>
+          </div>
+        </div>
+
+        <p data-lang="en" style="font-size: 0.92rem; color: var(--text);">
+          📍 Meet on the open lawn area inside Mega Park. Look for our small portable speaker. Come for 5 minutes or stay the full 90 minutes!
+        </p>
+        <p data-lang="th" style="font-size: 0.92rem; color: var(--text);">
+          📍 เจอกันที่ลานหญ้าเปิดโล่งใน Mega Park สังเกตลำโพงพกพาขนาดเล็ก จะแวะมาเต้น 5 นาที หรืออยู่จนจบ 90 นาทีก็ได้ตามสบายเลยค่ะ
+        </p>
+      </div>
+    </section>
+
+    <section id="comfort-rules">
+      <h2 data-lang="en">5 Simple Comfort Agreements</h2>
+      <h2 data-lang="th">5 กติกาง่ายๆ เพื่อความสบายใจ (Sabai)</h2>
+
+      <div class="card-grid">
+        <div class="card">
+          <h3 data-lang="en">1. No Pressure to Socialize</h3>
+          <h3 data-lang="th">1. ไม่ต้องพูดคุย ไม่ต้องสบตา</h3>
+          <p data-lang="en">You can arrive, put on your headphones, dance in your own corner, and leave without talking to anyone. Quiet presence is always welcome.</p>
+          <p data-lang="th">คุณสามารถเดินเข้ามา ใส่หูฟัง เต้นเงียบๆ ในมุมของตัวเอง และกลับบ้านโดยไม่ต้องคุยกับใครเลยก็ได้ ทุกจังหวะของคุณได้รับการยอมรับเสมอ</p>
+        </div>
+
+        <div class="card">
+          <h3 data-lang="en">2. No Choreography, No Mistakes</h3>
+          <h3 data-lang="th">2. ไม่มีท่าเต้น ไม่มีถูกผิด</h3>
+          <p data-lang="en">Gentle swaying, jumping, goofy moves, or stimming to the beat—everything is valid. Nobody is watching or judging.</p>
+          <p data-lang="th">จะโยกเบาๆ กระโดด เต้นท่าตลกๆ หรือขยับตามจังหวะในแบบของตัวเอง (Stimming) ก็ทำได้เต็มที่ ไม่มีใครคอยมองหรือตัดสิน</p>
+        </div>
+
+        <div class="card">
+          <h3 data-lang="en">3. Sensory-Friendly Volume</h3>
+          <h3 data-lang="th">3. ดูแลความสบายทางประสาทสัมผัส</h3>
+          <p data-lang="en">We keep the speaker at a comfortable, non-overwhelming volume. Earplugs and noise-canceling headphones are warmly encouraged.</p>
+          <p data-lang="th">เราควบคุมระดับเสียงให้อยู่ในเกณฑ์ที่สบายหู ไม่ดังจนเกินไป และยินดีต้อนรับหากคุณต้องการพกที่อุดหู (Earplugs) หรือหูฟังตัดเสียงรบกวนมาใช้</p>
+        </div>
+
+        <div class="card">
+          <h3 data-lang="en">4. Music Predictability</h3>
+          <h3 data-lang="th">4. แจ้งแนวเพลงล่วงหน้า</h3>
